@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IDDEA — Consultoría Estratégica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#01a0f1;
+    --blue-2:#0086d4;
+    --blue-3:#00559d;
+    --blue-deep:#0A2542;
+    --ink:#0B1A2A;
+    --ink-2:#16263A;
+    --paper:#FFFFFF;
+    --paper-2:#F4F7FB;
+    --tint:#E8F4FC;
+    --line:rgba(11,26,42,.12);
+    --line-blue:rgba(1,160,241,.22);
+    --muted:rgba(11,26,42,.62);
+    --serif:'Fraunces', 'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    line-height:1.55;
+  }
+  img{display:block;max-width:100%}
+  ::selection{background:var(--blue);color:#fff}
+
+  /* ---------- Top utility bar ---------- */
+  .utility{
+    background:var(--blue-deep);
+    color:#fff;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    padding:9px 0;
+    position:relative;z-index:50;
+  }
+  .utility .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+  .utility a{color:#fff;text-decoration:none;opacity:.8;transition:opacity .25s;background:none;border:none;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0}
+  .utility a:hover{opacity:1}
+  .utility .pill{display:inline-flex;align-items:center;gap:10px}
+  .utility .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(1,160,241,.25);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(1,160,241,.05)}}
+  .utility .langs{display:flex;gap:18px}
+  .utility .langs a.active{color:var(--blue);opacity:1}
+
+  /* ---------- Container ---------- */
+  .wrap{max-width:1340px;margin:0 auto;padding:0 40px}
+  @media (max-width:720px){.wrap{padding:0 22px}}
+
+  /* ---------- Navigation ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+    padding:20px 0;gap:40px;
+  }
+  .logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+  .logo svg.iddea-mark{height:30px;width:auto}
+  .logo .tag{
+    font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--muted);padding-left:14px;border-left:1px solid var(--line);
+    max-width:160px;line-height:1.4;
+  }
+  nav.primary{display:flex;justify-content:center;gap:42px}
+  nav.primary a{
+    text-decoration:none;color:var(--ink);
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+    position:relative;padding:6px 0;
+  }
+  nav.primary a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--blue);
+    transition:width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  nav.primary a:hover{color:var(--blue-2)}
+  nav.primary a:hover::after{width:100%}
+  nav.primary a .num{
+    font-family:var(--serif);font-size:10px;color:var(--blue);
+    margin-right:6px;font-style:italic;font-weight:500;letter-spacing:0;
+  }
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:13px 22px;border-radius:999px;
+    background:var(--blue);color:#fff;text-decoration:none;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+    transition:transform .3s, background .3s, box-shadow .3s;
+    box-shadow:0 8px 24px -10px rgba(1,160,241,.5);
+  }
+  .nav-cta:hover{background:var(--blue-3);transform:translateY(-1px);box-shadow:0 12px 28px -8px rgba(0,85,157,.55)}
+  .nav-cta svg{width:14px;height:14px}
+  .burger{display:none;background:none;border:1px solid var(--line);padding:10px;border-radius:50%}
+  @media (max-width:960px){
+    nav.primary{display:none}
+    .nav-cta{display:none}
+    .burger{display:inline-flex}
+    .nav-inner{grid-template-columns:auto 1fr auto}
+    .logo .tag{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:80px 0 110px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;right:-10%;top:-10%;
+    width:680px;height:680px;border-radius:50%;
+    background:radial-gradient(circle, rgba(1,160,241,.18), rgba(1,160,241,0) 65%);
+    z-index:0;filter:blur(20px);
+    animation:float 14s ease-in-out infinite;
+  }
+  .hero::after{
+    content:"";position:absolute;left:-15%;bottom:-15%;
+    width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(0,85,157,.10), rgba(0,85,157,0) 65%);
+    z-index:0;filter:blur(20px);
+    animation:float 16s ease-in-out -4s infinite reverse;
+  }
+  @keyframes float{50%{transform:translateY(-30px) translateX(20px)}}
+  .hero .grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:end;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:32px;
+  }
+  .eyebrow .line{width:42px;height:1px;background:var(--blue)}
+  .eyebrow em{font-family:var(--serif);font-style:italic;color:var(--blue-3);font-weight:500;letter-spacing:.04em;text-transform:none;font-size:14px}
+
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(54px, 8vw, 124px);
+    line-height:.96;
+    letter-spacing:-.035em;
+    color:var(--ink);
+  }
+  .hero h1 em{font-style:italic;color:var(--blue);font-weight:400}
+  .hero h1 .stroke{
+    -webkit-text-stroke:1.2px var(--blue);
+    color:transparent;
+    font-style:italic;
+    font-weight:300;
+  }
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(40px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 .word:nth-child(1){animation-delay:.1s}
+  .hero h1 .word:nth-child(2){animation-delay:.25s}
+  .hero h1 .word:nth-child(3){animation-delay:.4s}
+  @keyframes wordIn{to{opacity:1;transform:translateY(0)}}
+
+  .hero-lead{
+    font-family:var(--serif);
+    font-size:21px;line-height:1.5;font-weight:300;color:var(--ink-2);
+    max-width:480px;margin-top:30px;
+    opacity:0;transform:translateY(20px);
+    animation:wordIn .9s cubic-bezier(.2,.7,.2,1) .55s forwards;
+  }
+  .hero-lead strong{font-weight:500;color:var(--blue-3)}
+
+  .hero-actions{
+    margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;
+    opacity:0;animation:wordIn .9s cubic-bezier(.2,.7,.2,1) .75s forwards;
+  }
+
+  .hero-side{
+    position:relative;
+    opacity:0;animation:wordIn 1s cubic-bezier(.2,.7,.2,1) .5s forwards;
+  }
+  .hero-img-wrap{
+    position:relative;border-radius:6px;overflow:hidden;
+    aspect-ratio: 4/5;
+    box-shadow:0 30px 60px -30px rgba(10,37,66,.35), 0 0 0 1px rgba(11,26,42,.05);
+  }
+  .hero-img-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-img-wrap:hover img{transform:scale(1.04)}
+  .hero-img-wrap::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(160deg, rgba(1,160,241,.10), transparent 50%, rgba(10,37,66,.25));
+    pointer-events:none;
+  }
+  .floating-card{
+    position:absolute;left:-40px;bottom:60px;z-index:2;
+    background:#fff;border-radius:6px;padding:20px 22px;
+    box-shadow:0 20px 50px -20px rgba(10,37,66,.30);
+    display:flex;align-items:center;gap:16px;
+    border:1px solid var(--line);
+    animation:floatY 6s ease-in-out infinite;
+  }
+  @keyframes floatY{50%{transform:translateY(-12px)}}
+  .floating-card .av{
+    width:44px;height:44px;border-radius:50%;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;
+  }
+  .floating-card .meta .l{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .floating-card .meta .v{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink)}
+
+  .stats-row{
+    margin-top:60px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    position:relative;z-index:1;
+  }
+  .stats-row > div{padding:26px 22px 26px 0;border-right:1px solid var(--line)}
+  .stats-row > div:last-child{border-right:none}
+  .stats-row .n{
+    font-family:var(--serif);font-size:54px;font-weight:400;letter-spacing:-.025em;
+    line-height:1;color:var(--ink);display:flex;align-items:baseline;
+  }
+  .stats-row .n em{font-style:italic;color:var(--blue);font-weight:400;font-size:.6em;margin-left:4px}
+  .stats-row .l{margin-top:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:960px){
+    .hero{padding:50px 0 70px}
+    .hero .grid{grid-template-columns:1fr;gap:40px}
+    .floating-card{left:0;bottom:20px}
+    .stats-row{grid-template-columns:1fr 1fr}
+    .stats-row > div:nth-child(2){border-right:none}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:16px 28px;border-radius:999px;text-decoration:none;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;
+    transition:all .3s;cursor:pointer;border:none;
+  }
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px -12px rgba(1,160,241,.55)}
+  .btn-blue:hover{background:var(--blue-3);transform:translateY(-1px);box-shadow:0 14px 32px -10px rgba(0,85,157,.6)}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s}
+  .btn:hover svg{transform:translateX(4px)}
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    background:var(--blue-deep);color:#fff;
+    padding:24px 0;overflow:hidden;position:relative;
+  }
+  .marquee::before, .marquee::after{
+    content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
+  }
+  .marquee::before{left:0;background:linear-gradient(90deg, var(--blue-deep), transparent)}
+  .marquee::after{right:0;background:linear-gradient(-90deg, var(--blue-deep), transparent)}
+  .marquee-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:marq 36s linear infinite;
+    font-family:var(--serif);font-size:34px;font-weight:300;
+  }
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track em{font-style:italic;color:var(--blue);font-weight:400}
+  .marquee-track .dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);
+    flex-shrink:0;
+  }
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- Section label ---------- */
+  .section-label{
+    display:flex;align-items:center;gap:18px;margin-bottom:60px;
+    font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);
+  }
+  .section-label .ix{
+    font-family:var(--serif);font-style:italic;color:var(--blue);font-size:14px;letter-spacing:0;
+  }
+  .section-label .line{flex:1;height:1px;background:var(--line);max-width:80px}
+
+  /* ---------- Purpose ---------- */
+  .purpose{padding:130px 0 130px;position:relative;background:var(--paper-2)}
+  .purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .purpose .copy h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(40px, 4.4vw, 62px);line-height:1.02;letter-spacing:-.02em;
+  }
+  .purpose .copy h2 em{font-style:italic;color:var(--blue);font-weight:400}
+  .purpose .body{font-size:16px;line-height:1.75;color:var(--ink-2);margin-top:28px}
+  .purpose .body p + p{margin-top:18px}
+  .purpose .pull{
+    display:block;font-family:var(--serif);font-size:24px;line-height:1.4;
+    font-style:italic;color:var(--ink);font-weight:300;
+    border-left:2px solid var(--blue);padding-left:22px;margin-top:30px;
+  }
+  .img-stack{position:relative;height:560px}
+  .img-stack .a, .img-stack .b{
+    position:absolute;border-radius:6px;overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(10,37,66,.40), 0 0 0 1px rgba(11,26,42,.05);
+  }
+  .img-stack .a{width:65%;height:75%;top:0;right:0;z-index:1}
+  .img-stack .b{width:55%;height:55%;bottom:0;left:0;z-index:2;border:6px solid var(--paper-2)}
+  .img-stack img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+  .img-stack .a:hover img{transform:scale(1.06)}
+  .img-stack .b:hover img{transform:scale(1.06)}
+  .img-stack .badge{
+    position:absolute;z-index:3;
+    bottom:30px;right:0;
+    background:var(--blue);color:#fff;
+    font-family:var(--serif);font-size:14px;letter-spacing:.04em;
+    padding:14px 22px;border-radius:999px;
+    box-shadow:0 20px 40px -16px rgba(1,160,241,.5);
+    animation:floatY 5s ease-in-out infinite;
+  }
+  .badge em{font-style:italic;font-weight:500}
+
+  .pillars{
+    margin-top:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);
+  }
+  .pillars > div{
+    padding:32px 28px 32px 0;border-right:1px solid var(--line);
+    transition:background .3s;
+  }
+  .pillars > div:last-child{border-right:none;padding-right:0}
+  .pillars > div:hover{background:rgba(1,160,241,.04)}
+  .pillars .num{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:14px;margin-bottom:14px;display:block}
+  .pillars h4{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin-bottom:10px}
+  .pillars p{font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  @media (max-width:960px){
+    .purpose-grid{grid-template-columns:1fr;gap:50px}
+    .img-stack{height:480px}
+    .pillars{grid-template-columns:1fr 1fr}
+    .pillars > div:nth-child(2){border-right:none}
+  }
+  @media (max-width:520px){
+    .pillars{grid-template-columns:1fr}
+    .pillars > div{border-right:none;border-bottom:1px solid var(--line);padding:24px 0}
+    .pillars > div:last-child{border-bottom:none}
+  }
+
+  /* ---------- Services ---------- */
+  .services{
+    background:var(--blue-deep);color:#fff;
+    padding:130px 0 140px;position:relative;overflow:hidden;
+  }
+  .services::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 15%, rgba(1,160,241,.22), transparent 55%),
+               radial-gradient(circle at 5% 80%, rgba(1,160,241,.10), transparent 55%);
+    pointer-events:none;
+  }
+  .services .wrap{position:relative;z-index:1}
+  .services .section-label{color:rgba(255,255,255,.55)}
+  .services .section-label .line{background:rgba(255,255,255,.22)}
+  .services .head{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end;margin-bottom:70px;
+  }
+  .services h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(46px,5.4vw,80px);line-height:1;letter-spacing:-.025em;
+  }
+  .services h2 em{font-style:italic;color:var(--blue);font-weight:400}
+  .services .intro{font-size:15.5px;line-height:1.75;color:rgba(255,255,255,.72);max-width:380px;padding-bottom:6px}
+
+  .line-cards{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .lc{
+    position:relative;overflow:hidden;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:8px;
+    padding:0;
+    display:flex;flex-direction:column;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), background .5s, border-color .5s;
+  }
+  .lc:hover{transform:translateY(-6px);background:rgba(255,255,255,.06);border-color:rgba(1,160,241,.45)}
+  .lc:hover .lc-img img{transform:scale(1.06)}
+  .lc:hover .lc-cta{color:var(--blue)}
+  .lc:hover .lc-cta .arrow{transform:translateX(6px)}
+  .lc-img{aspect-ratio:16/9;overflow:hidden;position:relative}
+  .lc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+  .lc-img::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 30%, rgba(10,37,66,.85));
+  }
+  .lc-img .num{
+    position:absolute;top:18px;left:20px;z-index:2;
+    font-family:var(--serif);font-style:italic;color:#fff;font-size:14px;
+    background:rgba(1,160,241,.85);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .lc-body{padding:32px 30px 36px;display:flex;flex-direction:column;flex:1}
+  .lc h3{
+    font-family:var(--serif);font-weight:400;
+    font-size:28px;line-height:1.15;letter-spacing:-.01em;margin-bottom:16px;
+  }
+  .lc h3 em{font-style:italic;color:var(--blue);font-weight:400}
+  .lc p{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.72);margin-bottom:24px}
+  .lc ul{list-style:none;margin-bottom:28px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+  .lc ul li{
+    font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.7);
+    padding:6px 0;display:flex;align-items:center;gap:10px;
+  }
+  .lc ul li::before{content:"";width:5px;height:5px;background:var(--blue);border-radius:50%;flex-shrink:0}
+  .lc-cta{
+    margin-top:auto;
+    display:inline-flex;align-items:center;gap:10px;
+    color:#fff;text-decoration:none;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;
+    transition:color .3s;
+  }
+  .lc-cta .arrow{display:inline-block;transition:transform .3s}
+  @media (max-width:960px){
+    .services .head{grid-template-columns:1fr;gap:30px}
+    .line-cards{grid-template-columns:1fr;gap:20px}
+  }
+
+  /* ---------- Approach ---------- */
+  .approach{padding:130px 0 130px;position:relative}
+  .approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .approach .lead{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(34px,3.8vw,52px);line-height:1.1;letter-spacing:-.02em;
+  }
+  .approach .lead em{font-style:italic;color:var(--blue);font-weight:400}
+  .approach .copy p{margin-top:26px;color:var(--muted);font-size:15px;line-height:1.75;max-width:480px}
+  .approach .img-circle{
+    margin-top:38px;width:200px;height:200px;border-radius:50%;overflow:hidden;
+    border:8px solid var(--tint);
+    animation:floatY 8s ease-in-out infinite;
+  }
+  .approach .img-circle img{width:100%;height:100%;object-fit:cover}
+
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(180deg, var(--blue), var(--line) 80%);
+  }
+  .step{position:relative;padding:0 0 38px 0;cursor:default}
+  .step:last-child{padding-bottom:0}
+  .step::before{
+    content:"";position:absolute;left:-34px;top:8px;width:10px;height:10px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--blue);
+    transition:transform .4s, background .4s;
+  }
+  .step:hover::before{background:var(--blue);transform:scale(1.3)}
+  .step .k{
+    font-family:var(--serif);font-style:italic;color:var(--blue);
+    font-size:13px;margin-bottom:6px;
+  }
+  .step h5{
+    font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.2;
+    letter-spacing:-.01em;margin-bottom:6px;
+  }
+  .step p{font-size:14.5px;line-height:1.7;color:var(--muted)}
+  @media (max-width:960px){.approach-grid{grid-template-columns:1fr;gap:50px}}
+
+  /* ---------- Testimonials ---------- */
+  .voices{
+    background:var(--paper-2);
+    padding:120px 0;
+    position:relative;border-top:1px solid var(--line);
+  }
+  .voices .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px}
+  .voices h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(40px,4.6vw,62px);line-height:1;letter-spacing:-.02em;
+  }
+  .voices h2 em{font-style:italic;color:var(--blue);font-weight:400}
+  .v-controls{display:flex;gap:14px}
+  .v-controls button{
+    width:48px;height:48px;border-radius:50%;
+    background:transparent;border:1px solid var(--ink);color:var(--ink);
+    cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;
+  }
+  .v-controls button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+  .v-controls button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+  .v-viewport{overflow:hidden}
+  .v-track{display:flex;transition:transform .8s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  .v-card{
+    flex:0 0 calc(50% - 24px);
+    margin-right:48px;
+    background:#fff;
+    border:1px solid var(--line);
+    padding:44px 40px 36px;
+    position:relative;
+    border-radius:4px;
+  }
+  .v-card::before{
+    content:"\201C";
+    position:absolute;top:14px;right:28px;
+    font-family:var(--serif);font-size:120px;line-height:1;color:var(--blue);opacity:.15;
+    font-style:italic;
+  }
+  .v-card blockquote{
+    font-family:var(--serif);font-size:19px;line-height:1.55;font-weight:300;
+    color:var(--ink);margin-bottom:30px;font-style:italic;
+  }
+  .v-card .who{display:flex;align-items:center;gap:16px;padding-top:22px;border-top:1px solid var(--line)}
+  .v-card .av{
+    width:50px;height:50px;border-radius:50%;
+    background:var(--blue-deep);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:18px;font-weight:500;
+  }
+  .v-card .name{font-weight:600;font-size:14px;color:var(--ink)}
+  .v-card .role{font-size:12px;color:var(--muted);margin-top:2px}
+
+  .v-dots{display:flex;justify-content:center;gap:10px;margin-top:44px}
+  .v-dots span{width:24px;height:2px;background:var(--line);transition:background .3s;cursor:pointer}
+  .v-dots span.active{background:var(--blue)}
+
+  @media (max-width:760px){
+    .v-card{flex:0 0 100%;margin-right:20px;padding:34px 28px 28px}
+    .v-card blockquote{font-size:17px}
+  }
+
+  /* ---------- Clients ---------- */
+  .clients{padding:70px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .clients .lbl{text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+  .clients .row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .clients .row > div{
+    padding:32px 20px;border-right:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-weight:500;font-size:24px;color:var(--ink);
+    letter-spacing:-.01em;opacity:.55;transition:all .35s;
+  }
+  .clients .row > div:hover{opacity:1;color:var(--blue)}
+  .clients .row > div:nth-child(4){border-right:none}
+  @media (max-width:760px){
+    .clients .row{grid-template-columns:1fr 1fr}
+    .clients .row > div:nth-child(2){border-right:none}
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    padding:140px 0;background:var(--blue-deep);color:#fff;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(1,160,241,.20), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(1,160,241,.16), transparent 50%);
+  }
+  .cta::after{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:1px;height:60px;background:var(--blue);
+  }
+  .cta .wrap{position:relative;z-index:1}
+  .cta .pre{
+    margin-top:80px;
+    font-family:var(--serif);font-style:italic;color:var(--blue);font-size:18px;margin-bottom:16px;
+  }
+  .cta h2{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(46px,6.2vw,96px);line-height:1;letter-spacing:-.03em;
+    max-width:1000px;margin:0 auto;
+  }
+  .cta h2 em{font-style:italic;color:var(--blue);font-weight:400}
+  .cta .actions{margin-top:48px;display:inline-flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .cta .btn-ghost{border-color:#fff;color:#fff}
+  .cta .btn-ghost:hover{background:#fff;color:var(--blue-deep)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#fff;padding-top:100px;position:relative}
+  footer::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+  .locs{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;
+    padding-bottom:70px;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .locs .brand svg.iddea-mark{height:34px;width:auto}
+  .locs .brand p{margin-top:22px;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.65);max-width:340px}
+  .loc h6{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:14px;font-weight:400;margin-bottom:14px}
+  .loc .city{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.01em;margin-bottom:14px}
+  .loc address{font-style:normal;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.72)}
+  .loc a{color:rgba(255,255,255,.72);text-decoration:none;transition:color .25s}
+  .loc a:hover{color:var(--blue)}
+
+  .bottom{
+    padding:34px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);
+  }
+  .bottom .social{display:flex;gap:14px;justify-content:flex-end}
+  .bottom .social a{
+    width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+    display:inline-flex;align-items:center;justify-content:center;color:#fff;
+    transition:all .25s;
+  }
+  .bottom .social a:hover{background:var(--blue);border-color:var(--blue)}
+  .bottom .social svg{width:14px;height:14px;fill:currentColor}
+  .bottom .center{font-family:var(--serif);font-style:italic;color:var(--blue);letter-spacing:.04em;text-transform:none;font-size:13px}
+
+  @media (max-width:960px){
+    .locs{grid-template-columns:1fr;gap:46px;padding-bottom:60px}
+    .bottom{grid-template-columns:1fr;text-align:center;gap:18px}
+    .bottom .social{justify-content:center}
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .reveal-delay-1{transition-delay:.1s}
+  .reveal-delay-2{transition-delay:.2s}
+  .reveal-delay-3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span><span data-i18n="util.tag">Consultoría estratégica · Bogotá · Miami</span></span>
+    <div class="langs">
+      <a href="#" data-lang="es" class="active">ES</a>
+      <a href="#" data-lang="en">EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <svg class="iddea-mark" viewBox="0 0 264 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="IDDEA">
+        <path d="M160.037 7.882H160.02V0.287541H194.302V7.86791H160.037V7.882ZM0 55.7125H8.33286V0.287541H0V55.7096V55.7125ZM160.037 31.5844H191.376V24.1675H160.037V24.1534H160.02V31.59H160.037V31.5844ZM45.8691 0.287541H31.0314V7.86791H45.3202C59.362 7.86791 65.941 16.1756 65.941 27.9986C65.941 39.8216 59.362 48.1293 45.3202 48.1293H31.0314V55.7096H45.8691C63.243 55.7096 74.6746 44.6252 74.6746 27.9986C74.6746 11.372 63.1661 0.287541 45.8691 0.287541ZM240.349 0H239.399L216.306 56H224.4L228.374 45.891L239.723 15.6625L251.306 45.891L255.269 56H264L240.349 0ZM108.302 0.287541H93.4619V7.86791H107.745C121.787 7.86791 128.38 16.1756 128.38 27.9986C128.38 39.8216 121.787 48.1293 107.745 48.1293H93.4619V55.7096H108.302C125.684 55.7096 137.108 44.6252 137.108 27.9986C137.108 11.372 125.602 0.287541 108.302 0.287541ZM160.037 48.1152H160.02V55.7096H195.416V48.1293H160.04V48.1152H160.037Z" fill="#01a0f1"/>
+      </svg>
+      <span class="tag" data-i18n="nav.tag">Estrategia · Reputación · Entorno</span>
+    </a>
+    <nav class="primary">
+      <a href="#"><span class="num">01</span><span data-i18n="nav.home">Inicio</span></a>
+      <a href="#nosotros"><span class="num">02</span><span data-i18n="nav.about">Nosotros</span></a>
+      <a href="#servicios"><span class="num">03</span><span data-i18n="nav.services">Líneas de negocio</span></a>
+      <a href="#contacto"><span class="num">04</span><span data-i18n="nav.contact">Contacto</span></a>
+    </nav>
+    <a href="#contacto" class="nav-cta">
+      <span data-i18n="nav.cta">Hablemos</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="burger" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow">
+          <span class="line"></span>
+          <em data-i18n="hero.since">Desde 2014</em> <span data-i18n="hero.eyebrow">· Consultoría estratégica</span>
+        </span>
+        <h1 data-i18n-html="hero.h1">
+          <span class="word">Hacemos</span><br>
+          <span class="word"><em>consultoría</em></span><br>
+          <span class="word stroke">estratégica</span>
+        </h1>
+        <p class="hero-lead" data-i18n-html="hero.lead">
+          Articulamos <strong>comunicaciones, gestión del entorno, asuntos públicos</strong> y <strong>regulación</strong> en una visión integral que protege la reputación y habilita la operación.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-blue">
+            <span data-i18n="hero.cta">Contáctanos</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#servicios" class="btn btn-ghost" data-i18n="hero.cta2">Líneas de negocio</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80" alt="Strategy meeting" loading="eager">
+        </div>
+        <div class="floating-card">
+          <div class="av">+</div>
+          <div class="meta">
+            <div class="l" data-i18n="hero.cardLbl">Confianza</div>
+            <div class="v" data-i18n="hero.cardVal">60+ Compañías aliadas</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Animated stats -->
+    <div class="stats-row" id="statsRow">
+      <div>
+        <div class="n"><span class="counter" data-to="10">0</span><em>+</em></div>
+        <div class="l" data-i18n="stats.years">Años articulando entornos</div>
+      </div>
+      <div>
+        <div class="n"><span class="counter" data-to="60">0</span><em>+</em></div>
+        <div class="l" data-i18n="stats.clients">Compañías acompañadas</div>
+      </div>
+      <div>
+        <div class="n"><span class="counter" data-to="2">0</span></div>
+        <div class="l" data-i18n="stats.offices">Sedes — Bogotá / Miami</div>
+      </div>
+      <div>
+        <div class="n"><span class="counter" data-to="4" data-pad="2">0</span></div>
+        <div class="l" data-i18n="stats.lines">Líneas integradas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack" data-i18n-html="marquee">
+    <span>Reputación <em>·</em> Asuntos públicos <span class="dot"></span> Licencia para operar <em>·</em> Regulación <span class="dot"></span> Estrategia <em>·</em> Comunicaciones <span class="dot"></span> Gestión del entorno <em>·</em></span>
+    <span>Reputación <em>·</em> Asuntos públicos <span class="dot"></span> Licencia para operar <em>·</em> Regulación <span class="dot"></span> Estrategia <em>·</em> Comunicaciones <span class="dot"></span> Gestión del entorno <em>·</em></span>
+  </div>
+</div>
+
+<!-- PURPOSE -->
+<section class="purpose" id="nosotros">
+  <div class="wrap">
+    <div class="section-label reveal"><span class="ix">i.</span> <span data-i18n="purpose.label">Nuestro propósito</span> <span class="line"></span></div>
+    <div class="purpose-grid">
+      <div class="copy reveal">
+        <h2 data-i18n-html="purpose.h2">Operar con <em>legitimidad</em>.<br>Crecer con sentido.</h2>
+        <div class="body">
+          <p data-i18n="purpose.p1">Ayudamos a las organizaciones a alcanzar sus metas, fortalecer su reputación y construir un entorno que les permita operar con legitimidad.</p>
+          <p data-i18n="purpose.p2">Identificamos retos y oportunidades que otros no ven, y creamos soluciones estratégicas conectando todos los puntos clave del negocio y su entorno —el regulador, la opinión pública, el territorio y los grupos de interés.</p>
+        </div>
+        <span class="pull" data-i18n="purpose.pull">"No reaccionamos a la conversación; la diseñamos."</span>
+      </div>
+      <div class="img-stack reveal reveal-delay-1">
+        <div class="a">
+          <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=900&q=80" alt="Corporate strategy">
+        </div>
+        <div class="b">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80" alt="Team working">
+        </div>
+        <div class="badge" data-i18n-html="purpose.badge">10<em>+</em> años de impacto</div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="reveal">
+        <span class="num" data-i18n="pillar.1.k">01 — Mirada</span>
+        <h4 data-i18n="pillar.1.h">Integral</h4>
+        <p data-i18n="pillar.1.p">Conectamos comunicaciones, entorno, regulación y negocio en una sola estrategia.</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="num" data-i18n="pillar.2.k">02 — Método</span>
+        <h4 data-i18n="pillar.2.h">Anticipación</h4>
+        <p data-i18n="pillar.2.p">Leemos señales débiles antes de que se vuelvan crisis o pérdida de licencia social.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="num" data-i18n="pillar.3.k">03 — Foco</span>
+        <h4 data-i18n="pillar.3.h">Reputación</h4>
+        <p data-i18n="pillar.3.p">Cuidamos el activo intangible más valioso: la confianza que sostiene la operación.</p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <span class="num" data-i18n="pillar.4.k">04 — Resultado</span>
+        <h4 data-i18n="pillar.4.h">Legitimidad</h4>
+        <p data-i18n="pillar.4.p">Operar no es sólo cumplir la norma — es ser bienvenido por el entorno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="section-label reveal"><span class="ix">ii.</span> <span data-i18n="services.label">Líneas de negocio</span> <span class="line"></span></div>
+    <div class="head">
+      <h2 class="reveal" data-i18n-html="services.h2">Tres frentes,<br>una <em>estrategia</em> articulada.</h2>
+      <p class="intro reveal reveal-delay-1" data-i18n="services.intro">Nuestras tres líneas trabajan integradas para cubrir el ciclo completo: cómo se comunica la organización, cómo construye su licencia social y cómo se relaciona con el regulador.</p>
+    </div>
+
+    <div class="line-cards">
+      <article class="lc reveal">
+        <div class="lc-img">
+          <span class="num">01</span>
+          <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80" alt="Corporate communication">
+        </div>
+        <div class="lc-body">
+          <h3 data-i18n-html="svc.1.h">Comunicación Corporativa <em>y</em> Reputación</h3>
+          <p data-i18n="svc.1.p">Diseñamos estrategias alineadas con los objetivos de negocio y conectamos a las organizaciones con las conversaciones correctas.</p>
+          <ul>
+            <li data-i18n="svc.1.li1">Narrativa corporativa</li>
+            <li data-i18n="svc.1.li2">Gestión de medios y voceros</li>
+            <li data-i18n="svc.1.li3">Comunicación de crisis</li>
+            <li data-i18n="svc.1.li4">Estrategia digital y contenidos</li>
+          </ul>
+          <a href="#" class="lc-cta"><span data-i18n="svc.cta">Conocer más</span> <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="lc reveal reveal-delay-1">
+        <div class="lc-img">
+          <span class="num">02</span>
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="License to operate">
+        </div>
+        <div class="lc-body">
+          <h3 data-i18n-html="svc.2.h">Licencia <em>para</em> Operar</h3>
+          <p data-i18n="svc.2.p">Promovemos entornos favorables y construimos confianza para que tu empresa opere en ambientes complejos y ultra regulados.</p>
+          <ul>
+            <li data-i18n="svc.2.li1">Mapeo de grupos de interés</li>
+            <li data-i18n="svc.2.li2">Relacionamiento territorial</li>
+            <li data-i18n="svc.2.li3">Inteligencia social y de entorno</li>
+            <li data-i18n="svc.2.li4">Diálogo y resolución de conflictos</li>
+          </ul>
+          <a href="#" class="lc-cta"><span data-i18n="svc.cta">Conocer más</span> <span class="arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="lc reveal reveal-delay-2">
+        <div class="lc-img">
+          <span class="num">03</span>
+          <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80" alt="Public affairs">
+        </div>
+        <div class="lc-body">
+          <h3 data-i18n-html="svc.3.h">Asuntos <em>Públicos</em> y Regulatorios</h3>
+          <p data-i18n="svc.3.p">Te ayudamos a entender e incidir en el entorno político y normativo, anticipando la regulación que define el negocio.</p>
+          <ul>
+            <li data-i18n="svc.3.li1">Monitoreo legislativo</li>
+            <li data-i18n="svc.3.li2">Posicionamiento ante reguladores</li>
+            <li data-i18n="svc.3.li3">Estrategia de advocacy</li>
+            <li data-i18n="svc.3.li4">Coordinación gremial y multilateral</li>
+          </ul>
+          <a href="#" class="lc-cta"><span data-i18n="svc.cta">Conocer más</span> <span class="arrow">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="wrap">
+    <div class="section-label reveal"><span class="ix">iii.</span> <span data-i18n="approach.label">Metodología</span> <span class="line"></span></div>
+    <div class="approach-grid">
+      <div class="copy reveal">
+        <p class="lead" data-i18n-html="approach.lead">Una metodología <em>propia</em> que conecta el negocio con su entorno en cada decisión.</p>
+        <p data-i18n="approach.p">No vendemos servicios sueltos. Diseñamos sistemas de gestión del entorno donde la comunicación es consecuencia de una estrategia más amplia: anticipar, articular, posicionar y medir.</p>
+        <div class="img-circle">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="IDDEA team">
+        </div>
+      </div>
+      <div class="timeline reveal reveal-delay-1">
+        <div class="step">
+          <div class="k" data-i18n="step.1.k">01 — Diagnóstico</div>
+          <h5 data-i18n="step.1.h">Escuchamos primero</h5>
+          <p data-i18n="step.1.p">Mapeo profundo del entorno: regulador, opinión pública, territorio, medios y stakeholders críticos.</p>
+        </div>
+        <div class="step">
+          <div class="k" data-i18n="step.2.k">02 — Estrategia</div>
+          <h5 data-i18n="step.2.h">Conectamos los puntos</h5>
+          <p data-i18n="step.2.p">Diseñamos una hoja de ruta integral que articula comunicación, asuntos públicos y licencia social.</p>
+        </div>
+        <div class="step">
+          <div class="k" data-i18n="step.3.k">03 — Ejecución</div>
+          <h5 data-i18n="step.3.h">Operamos como aliados</h5>
+          <p data-i18n="step.3.p">Acompañamos al equipo del cliente con voceros, contenidos, gestión de prensa y relacionamiento directo.</p>
+        </div>
+        <div class="step">
+          <div class="k" data-i18n="step.4.k">04 — Medición</div>
+          <h5 data-i18n="step.4.h">Probamos el impacto</h5>
+          <p data-i18n="step.4.p">Reportamos reputación, conversación pública y avance regulatorio con métricas que se sostienen ante el comité.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="voices">
+  <div class="wrap">
+    <div class="section-label reveal"><span class="ix">iv.</span> <span data-i18n="voices.label">Quienes han confiado en nosotros</span> <span class="line"></span></div>
+    <div class="head">
+      <h2 class="reveal" data-i18n-html="voices.h2">La palabra <em>de</em><br>nuestros aliados.</h2>
+      <div class="v-controls reveal">
+        <button id="vPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button id="vNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="v-viewport">
+      <div class="v-track" id="vTrack">
+        <article class="v-card">
+          <blockquote data-i18n="v.1.q">Con IDDEA, la Asociación ha potenciado su impacto llegando de manera más directa, pertinente y eficaz a los distintos grupos de interés. Hemos logrado llevar a un nivel más allá nuestra estrategia digital y entenderla de manera integral.</blockquote>
+          <div class="who">
+            <div class="av">JN</div>
+            <div>
+              <div class="name">Juan Camilo Nariño</div>
+              <div class="role" data-i18n="v.1.r">Presidente — Asociación Colombiana de Minería</div>
+            </div>
+          </div>
+        </article>
+        <article class="v-card">
+          <blockquote data-i18n="v.2.q">IDDEA ha apoyado positivamente el proceso de comunicación estratégica al abordar enfoques multidimensionales, anclados en un interés genuino por comprender las necesidades del negocio.</blockquote>
+          <div class="who">
+            <div class="av">MB</div>
+            <div>
+              <div class="name">Martha Barreneche</div>
+              <div class="role" data-i18n="v.2.r">Public Affairs & Patient Relations Manager — AbbVie</div>
+            </div>
+          </div>
+        </article>
+        <article class="v-card">
+          <blockquote data-i18n="v.3.q">En Autopistas del Caribe reconocemos a IDDEA Comunicaciones como nuestro mejor aliado: con pasión y compromiso en su asesoría, han posicionado de forma adecuada nuestro proyecto.</blockquote>
+          <div class="who">
+            <div class="av">EC</div>
+            <div>
+              <div class="name">Ernesto Carvajal</div>
+              <div class="role" data-i18n="v.3.r">Vicepresidente Concesiones — KMA Construcciones</div>
+            </div>
+          </div>
+        </article>
+        <article class="v-card">
+          <blockquote data-i18n="v.4.q">IDDEA ha sido clave para el puerto al asegurar una imagen positiva y una comunicación fluida con todos los grupos de interés.</blockquote>
+          <div class="who">
+            <div class="av">GP</div>
+            <div>
+              <div class="name">Gina Panchano</div>
+              <div class="role" data-i18n="v.4.r">Jefe de Asuntos Corporativos — Puerto Industrial Aguadulce</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="v-dots" id="vDots"></div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="clients">
+  <div class="wrap">
+    <div class="lbl" data-i18n="clients.lbl">Han confiado en nosotros</div>
+    <div class="row">
+      <div>ACM</div>
+      <div>AbbVie</div>
+      <div>KMA</div>
+      <div>Aguadulce</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contacto">
+  <div class="wrap">
+    <div class="pre" data-i18n="cta.pre">Si quieres más información,</div>
+    <h2 data-i18n-html="cta.h2">Hablemos de cómo<br><em>construir el entorno</em> que tu operación necesita.</h2>
+    <div class="actions">
+      <a href="mailto:info@iddea.com.co" class="btn btn-blue">
+        <span data-i18n="cta.write">Escríbenos</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="tel:+5713906176" class="btn btn-ghost" data-i18n="cta.call">Llamar Bogotá</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="locs">
+      <div class="brand">
+        <svg class="iddea-mark" viewBox="0 0 264 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="IDDEA">
+          <path d="M160.037 7.882H160.02V0.287541H194.302V7.86791H160.037V7.882ZM0 55.7125H8.33286V0.287541H0V55.7096V55.7125ZM160.037 31.5844H191.376V24.1675H160.037V24.1534H160.02V31.59H160.037V31.5844ZM45.8691 0.287541H31.0314V7.86791H45.3202C59.362 7.86791 65.941 16.1756 65.941 27.9986C65.941 39.8216 59.362 48.1293 45.3202 48.1293H31.0314V55.7096H45.8691C63.243 55.7096 74.6746 44.6252 74.6746 27.9986C74.6746 11.372 63.1661 0.287541 45.8691 0.287541ZM240.349 0H239.399L216.306 56H224.4L228.374 45.891L239.723 15.6625L251.306 45.891L255.269 56H264L240.349 0ZM108.302 0.287541H93.4619V7.86791H107.745C121.787 7.86791 128.38 16.1756 128.38 27.9986C128.38 39.8216 121.787 48.1293 107.745 48.1293H93.4619V55.7096H108.302C125.684 55.7096 137.108 44.6252 137.108 27.9986C137.108 11.372 125.602 0.287541 108.302 0.287541ZM160.037 48.1152H160.02V55.7096H195.416V48.1293H160.04V48.1152H160.037Z" fill="#fff"/>
+        </svg>
+        <p data-i18n="footer.brand">Consultoría estratégica que articula comunicaciones, gestión del entorno, asuntos públicos y regulación.</p>
+      </div>
+      <div class="loc">
+        <h6 data-i18n="footer.loc1.h">Sede principal</h6>
+        <div class="city">Bogotá</div>
+        <address>
+          Cra. 16 #93A-36, oficina 304<br>
+          <a href="tel:+5713906176">+57 1 390 6176</a><br>
+          <a href="mailto:info@iddea.com.co">info@iddea.com.co</a>
+        </address>
+      </div>
+      <div class="loc">
+        <h6 data-i18n="footer.loc2.h">Oficina internacional</h6>
+        <div class="city">Miami</div>
+        <address>
+          Brickell — Florida, USA<br>
+          <a href="tel:+13054982578">+1 (305) 498 2578</a><br>
+          <a href="mailto:info@iddea.com.co">info@iddea.com.co</a>
+        </address>
+      </div>
+    </div>
+    <div class="bottom">
+      <div data-i18n="footer.rights">IDDEA® — Copyright 2026 · Todos los derechos reservados</div>
+      <div class="center" data-i18n="footer.tag">Estrategia que articula entornos</div>
+      <div class="social">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v15.5H.22V8zm7.5 0h4.36v2.12h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.02 5.42 6.94v8.78h-4.52v-7.78c0-1.86-.04-4.26-2.6-4.26-2.6 0-3 2.04-3 4.14v7.9H7.72V8z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58 0 4.85.07 1.17.05 1.8.25 2.23.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.43.37 1.06.42 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.42 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.17-1.06.37-2.23.42-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.42a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.17-.43-.37-1.06-.42-2.23C2.16 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85c.05-1.17.25-1.8.42-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.17 1.06-.37 2.23-.42C8.42 2.16 8.8 2.16 12 2.16zM12 0C8.74 0 8.33 0 7.05.07 5.78.13 4.9.33 4.14.63a5.92 5.92 0 0 0-2.13 1.38A5.92 5.92 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s0 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.8.73 1.48 1.38 2.13.65.65 1.33 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.92 5.92 0 0 0 2.13-1.38 5.92 5.92 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.92 5.92 0 0 0-1.38-2.13A5.92 5.92 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =================== i18n =================== */
+const T = {
+  es: {
+    'util.tag':'Consultoría estratégica · Bogotá · Miami',
+    'nav.tag':'Estrategia · Reputación · Entorno',
+    'nav.home':'Inicio','nav.about':'Nosotros','nav.services':'Líneas de negocio','nav.contact':'Contacto','nav.cta':'Hablemos',
+    'hero.since':'Desde 2014','hero.eyebrow':'· Consultoría estratégica',
+    'hero.h1':'<span class="word">Hacemos</span><br><span class="word"><em>consultoría</em></span><br><span class="word stroke">estratégica</span>',
+    'hero.lead':'Articulamos <strong>comunicaciones, gestión del entorno, asuntos públicos</strong> y <strong>regulación</strong> en una visión integral que protege la reputación y habilita la operación.',
+    'hero.cta':'Contáctanos','hero.cta2':'Líneas de negocio',
+    'hero.cardLbl':'Confianza','hero.cardVal':'60+ Compañías aliadas',
+    'stats.years':'Años articulando entornos','stats.clients':'Compañías acompañadas','stats.offices':'Sedes — Bogotá / Miami','stats.lines':'Líneas integradas',
+    'marquee':'<span>Reputación <em>·</em> Asuntos públicos <span class="dot"></span> Licencia para operar <em>·</em> Regulación <span class="dot"></span> Estrategia <em>·</em> Comunicaciones <span class="dot"></span> Gestión del entorno <em>·</em></span><span>Reputación <em>·</em> Asuntos públicos <span class="dot"></span> Licencia para operar <em>·</em> Regulación <span class="dot"></span> Estrategia <em>·</em> Comunicaciones <span class="dot"></span> Gestión del entorno <em>·</em></span>',
+    'purpose.label':'Nuestro propósito',
+    'purpose.h2':'Operar con <em>legitimidad</em>.<br>Crecer con sentido.',
+    'purpose.p1':'Ayudamos a las organizaciones a alcanzar sus metas, fortalecer su reputación y construir un entorno que les permita operar con legitimidad.',
+    'purpose.p2':'Identificamos retos y oportunidades que otros no ven, y creamos soluciones estratégicas conectando todos los puntos clave del negocio y su entorno —el regulador, la opinión pública, el territorio y los grupos de interés.',
+    'purpose.pull':'"No reaccionamos a la conversación; la diseñamos."',
+    'purpose.badge':'10<em>+</em> años de impacto',
+    'pillar.1.k':'01 — Mirada','pillar.1.h':'Integral','pillar.1.p':'Conectamos comunicaciones, entorno, regulación y negocio en una sola estrategia.',
+    'pillar.2.k':'02 — Método','pillar.2.h':'Anticipación','pillar.2.p':'Leemos señales débiles antes de que se vuelvan crisis o pérdida de licencia social.',
+    'pillar.3.k':'03 — Foco','pillar.3.h':'Reputación','pillar.3.p':'Cuidamos el activo intangible más valioso: la confianza que sostiene la operación.',
+    'pillar.4.k':'04 — Resultado','pillar.4.h':'Legitimidad','pillar.4.p':'Operar no es sólo cumplir la norma — es ser bienvenido por el entorno.',
+    'services.label':'Líneas de negocio',
+    'services.h2':'Tres frentes,<br>una <em>estrategia</em> articulada.',
+    'services.intro':'Nuestras tres líneas trabajan integradas para cubrir el ciclo completo: cómo se comunica la organización, cómo construye su licencia social y cómo se relaciona con el regulador.',
+    'svc.1.h':'Comunicación Corporativa <em>y</em> Reputación',
+    'svc.1.p':'Diseñamos estrategias alineadas con los objetivos de negocio y conectamos a las organizaciones con las conversaciones correctas.',
+    'svc.1.li1':'Narrativa corporativa','svc.1.li2':'Gestión de medios y voceros','svc.1.li3':'Comunicación de crisis','svc.1.li4':'Estrategia digital y contenidos',
+    'svc.2.h':'Licencia <em>para</em> Operar',
+    'svc.2.p':'Promovemos entornos favorables y construimos confianza para que tu empresa opere en ambientes complejos y ultra regulados.',
+    'svc.2.li1':'Mapeo de grupos de interés','svc.2.li2':'Relacionamiento territorial','svc.2.li3':'Inteligencia social y de entorno','svc.2.li4':'Diálogo y resolución de conflictos',
+    'svc.3.h':'Asuntos <em>Públicos</em> y Regulatorios',
+    'svc.3.p':'Te ayudamos a entender e incidir en el entorno político y normativo, anticipando la regulación que define el negocio.',
+    'svc.3.li1':'Monitoreo legislativo','svc.3.li2':'Posicionamiento ante reguladores','svc.3.li3':'Estrategia de advocacy','svc.3.li4':'Coordinación gremial y multilateral',
+    'svc.cta':'Conocer más',
+    'approach.label':'Metodología',
+    'approach.lead':'Una metodología <em>propia</em> que conecta el negocio con su entorno en cada decisión.',
+    'approach.p':'No vendemos servicios sueltos. Diseñamos sistemas de gestión del entorno donde la comunicación es consecuencia de una estrategia más amplia: anticipar, articular, posicionar y medir.',
+    'step.1.k':'01 — Diagnóstico','step.1.h':'Escuchamos primero','step.1.p':'Mapeo profundo del entorno: regulador, opinión pública, territorio, medios y stakeholders críticos.',
+    'step.2.k':'02 — Estrategia','step.2.h':'Conectamos los puntos','step.2.p':'Diseñamos una hoja de ruta integral que articula comunicación, asuntos públicos y licencia social.',
+    'step.3.k':'03 — Ejecución','step.3.h':'Operamos como aliados','step.3.p':'Acompañamos al equipo del cliente con voceros, contenidos, gestión de prensa y relacionamiento directo.',
+    'step.4.k':'04 — Medición','step.4.h':'Probamos el impacto','step.4.p':'Reportamos reputación, conversación pública y avance regulatorio con métricas que se sostienen ante el comité.',
+    'voices.label':'Quienes han confiado en nosotros',
+    'voices.h2':'La palabra <em>de</em><br>nuestros aliados.',
+    'v.1.q':'Con IDDEA, la Asociación ha potenciado su impacto llegando de manera más directa, pertinente y eficaz a los distintos grupos de interés. Hemos logrado llevar a un nivel más allá nuestra estrategia digital y entenderla de manera integral.',
+    'v.1.r':'Presidente — Asociación Colombiana de Minería',
+    'v.2.q':'IDDEA ha apoyado positivamente el proceso de comunicación estratégica al abordar enfoques multidimensionales, anclados en un interés genuino por comprender las necesidades del negocio.',
+    'v.2.r':'Public Affairs & Patient Relations Manager — AbbVie',
+    'v.3.q':'En Autopistas del Caribe reconocemos a IDDEA Comunicaciones como nuestro mejor aliado: con pasión y compromiso en su asesoría, han posicionado de forma adecuada nuestro proyecto.',
+    'v.3.r':'Vicepresidente Concesiones — KMA Construcciones',
+    'v.4.q':'IDDEA ha sido clave para el puerto al asegurar una imagen positiva y una comunicación fluida con todos los grupos de interés.',
+    'v.4.r':'Jefe de Asuntos Corporativos — Puerto Industrial Aguadulce',
+    'clients.lbl':'Han confiado en nosotros',
+    'cta.pre':'Si quieres más información,',
+    'cta.h2':'Hablemos de cómo<br><em>construir el entorno</em> que tu operación necesita.',
+    'cta.write':'Escríbenos','cta.call':'Llamar Bogotá',
+    'footer.brand':'Consultoría estratégica que articula comunicaciones, gestión del entorno, asuntos públicos y regulación.',
+    'footer.loc1.h':'Sede principal','footer.loc2.h':'Oficina internacional',
+    'footer.rights':'IDDEA® — Copyright 2026 · Todos los derechos reservados',
+    'footer.tag':'Estrategia que articula entornos',
+    'title':'IDDEA — Consultoría Estratégica'
+  },
+  en: {
+    'util.tag':'Strategic consulting · Bogotá · Miami',
+    'nav.tag':'Strategy · Reputation · Environment',
+    'nav.home':'Home','nav.about':'About','nav.services':'Business lines','nav.contact':'Contact','nav.cta':"Let's talk",
+    'hero.since':'Since 2014','hero.eyebrow':'· Strategic consulting',
+    'hero.h1':'<span class="word">We do</span><br><span class="word"><em>strategic</em></span><br><span class="word stroke">consulting</span>',
+    'hero.lead':'We articulate <strong>communications, environmental management, public affairs</strong> and <strong>regulation</strong> into an integrated vision that protects reputation and enables operations.',
+    'hero.cta':'Contact us','hero.cta2':'Business lines',
+    'hero.cardLbl':'Trust','hero.cardVal':'60+ Allied companies',
+    'stats.years':'Years shaping environments','stats.clients':'Companies advised','stats.offices':'Offices — Bogotá / Miami','stats.lines':'Integrated lines',
+    'marquee':'<span>Reputation <em>·</em> Public Affairs <span class="dot"></span> License to Operate <em>·</em> Regulation <span class="dot"></span> Strategy <em>·</em> Communications <span class="dot"></span> Environmental Management <em>·</em></span><span>Reputation <em>·</em> Public Affairs <span class="dot"></span> License to Operate <em>·</em> Regulation <span class="dot"></span> Strategy <em>·</em> Communications <span class="dot"></span> Environmental Management <em>·</em></span>',
+    'purpose.label':'Our purpose',
+    'purpose.h2':'Operating with <em>legitimacy</em>.<br>Growing with purpose.',
+    'purpose.p1':'We help organizations reach their goals, strengthen their reputation and build an environment that allows them to operate with legitimacy.',
+    'purpose.p2':"We identify challenges and opportunities others don't see, and create strategic solutions that connect every key point of the business and its environment — regulators, public opinion, the territory and stakeholders.",
+    'purpose.pull':'"We don\'t react to the conversation; we design it."',
+    'purpose.badge':'10<em>+</em> years of impact',
+    'pillar.1.k':'01 — Vision','pillar.1.h':'Integrated','pillar.1.p':'We connect communications, environment, regulation and business into one strategy.',
+    'pillar.2.k':'02 — Method','pillar.2.h':'Anticipation','pillar.2.p':'We read weak signals before they become crises or a loss of social license.',
+    'pillar.3.k':'03 — Focus','pillar.3.h':'Reputation','pillar.3.p':'We protect the most valuable intangible asset: the trust that sustains the operation.',
+    'pillar.4.k':'04 — Outcome','pillar.4.h':'Legitimacy','pillar.4.p':"Operating isn't just compliance — it's being welcomed by the environment.",
+    'services.label':'Business lines',
+    'services.h2':'Three fronts,<br>one articulated <em>strategy</em>.',
+    'services.intro':'Our three lines work together to cover the full cycle: how the organization communicates, how it builds its social license and how it relates to regulators.',
+    'svc.1.h':'Corporate Communication <em>and</em> Reputation',
+    'svc.1.p':'We design strategies aligned with business goals and connect organizations with the right conversations.',
+    'svc.1.li1':'Corporate narrative','svc.1.li2':'Media and spokesperson management','svc.1.li3':'Crisis communication','svc.1.li4':'Digital strategy and content',
+    'svc.2.h':'License <em>to</em> Operate',
+    'svc.2.p':'We build favorable environments and trust so your company can operate in complex, heavily regulated settings.',
+    'svc.2.li1':'Stakeholder mapping','svc.2.li2':'Territorial engagement','svc.2.li3':'Social and environmental intelligence','svc.2.li4':'Dialogue and conflict resolution',
+    'svc.3.h':'Public <em>Affairs</em> and Regulatory',
+    'svc.3.p':'We help you understand and influence the political and regulatory environment, anticipating the rules that define your business.',
+    'svc.3.li1':'Legislative monitoring','svc.3.li2':'Positioning with regulators','svc.3.li3':'Advocacy strategy','svc.3.li4':'Trade-group and multilateral coordination',
+    'svc.cta':'Learn more',
+    'approach.label':'Methodology',
+    'approach.lead':'A <em>proprietary</em> methodology that connects the business with its environment at every decision.',
+    'approach.p':"We don't sell isolated services. We design environmental management systems where communication is the consequence of a broader strategy: anticipate, articulate, position and measure.",
+    'step.1.k':'01 — Diagnosis','step.1.h':'We listen first','step.1.p':'Deep mapping of the environment: regulators, public opinion, the territory, media and critical stakeholders.',
+    'step.2.k':'02 — Strategy','step.2.h':'We connect the dots','step.2.p':'We design an integrated roadmap that articulates communications, public affairs and social license.',
+    'step.3.k':'03 — Execution','step.3.h':"We operate as allies",'step.3.p':"We support the client's team with spokespeople, content, press management and direct engagement.",
+    'step.4.k':'04 — Measurement','step.4.h':'We prove the impact','step.4.p':'We report reputation, public conversation and regulatory progress with metrics that hold up to the board.',
+    'voices.label':'Who has trusted us',
+    'voices.h2':'The word <em>of</em><br>our allies.',
+    'v.1.q':"With IDDEA, the Association has amplified its impact, reaching different stakeholders more directly, relevantly and effectively. With Santiago and his team we've taken our digital strategy to a new level and understood it more comprehensively.",
+    'v.1.r':'President — Colombian Mining Association',
+    'v.2.q':'IDDEA has positively supported our strategic communication process with multidimensional approaches, anchored in a genuine interest in understanding business needs.',
+    'v.2.r':'Public Affairs & Patient Relations Manager — AbbVie',
+    'v.3.q':'At Autopistas del Caribe we recognize IDDEA Comunicaciones as our best ally — with passion and commitment in their advice, they have properly positioned our project.',
+    'v.3.r':'VP Concessions — KMA Construcciones',
+    'v.4.q':'IDDEA has been key for the port in ensuring a positive image and fluid communication with all stakeholder groups.',
+    'v.4.r':'Head of Corporate Affairs — Aguadulce Industrial Port',
+    'clients.lbl':'They have trusted us',
+    'cta.pre':'If you want more information,',
+    'cta.h2':"Let's talk about how to<br><em>build the environment</em> your operation needs.",
+    'cta.write':'Write to us','cta.call':'Call Bogotá',
+    'footer.brand':'Strategic consulting that articulates communications, environmental management, public affairs and regulation.',
+    'footer.loc1.h':'Main office','footer.loc2.h':'International office',
+    'footer.rights':'IDDEA® — Copyright 2026 · All rights reserved',
+    'footer.tag':'Strategy that shapes environments',
+    'title':'IDDEA — Strategic Consulting'
+  }
+};
+
+function applyLang(lang){
+  if(!T[lang]) lang = 'es';
+  const dict = T[lang];
+  document.documentElement.lang = lang;
+  document.title = dict['title'] || document.title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-html');
+    if(dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  // Update active state on lang switcher
+  document.querySelectorAll('[data-lang]').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+  });
+  try{ localStorage.setItem('iddea-lang', lang); }catch(e){}
+}
+
+document.querySelectorAll('[data-lang]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    applyLang(a.getAttribute('data-lang'));
+  });
+});
+
+// Initialize language from storage or browser preference
+(function initLang(){
+  let saved = null;
+  try{ saved = localStorage.getItem('iddea-lang'); }catch(e){}
+  const nav = (navigator.language || 'es').toLowerCase().slice(0,2);
+  const lang = saved || (nav === 'en' ? 'en' : 'es');
+  applyLang(lang);
+})();
+
+/* =================== Reveal on scroll =================== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* =================== Animated counters =================== */
+const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+function animateCounter(el){
+  const to = parseInt(el.dataset.to, 10);
+  const pad = parseInt(el.dataset.pad || 0, 10);
+  const dur = 1800;
+  const start = performance.now();
+  const setVal = v => { el.textContent = pad ? String(v).padStart(pad, '0') : v; };
+  let done = false;
+  function tick(now){
+    if(done) return;
+    const t = Math.min(1, (now - start) / dur);
+    setVal(Math.floor(easeOutQuart(t) * to));
+    if(t < 1) requestAnimationFrame(tick);
+    else { setVal(to); done = true; }
+  }
+  requestAnimationFrame(tick);
+  setTimeout(()=>{ if(!done){ setVal(to); done = true; } }, dur + 600);
+}
+const statsIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      statsIO.unobserve(e.target);
+    }
+  });
+},{threshold:.35});
+const statsRow = document.getElementById('statsRow');
+if(statsRow) statsIO.observe(statsRow);
+
+/* =================== Hero parallax =================== */
+const heroImg = document.querySelector('.hero-img-wrap img');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if(heroImg && y < 800) heroImg.style.transform = `translateY(${y * 0.08}px) scale(1.02)`;
+}, { passive: true });
+
+/* =================== Testimonials carousel =================== */
+const track = document.getElementById('vTrack');
+const cards = track.children;
+const dotsWrap = document.getElementById('vDots');
+let perView = window.innerWidth < 760 ? 1 : 2;
+let index = 0;
+let pages = Math.max(1, cards.length - perView + 1);
+
+function buildDots(){
+  dotsWrap.innerHTML = '';
+  for(let i=0;i<pages;i++){
+    const s = document.createElement('span');
+    if(i===index) s.classList.add('active');
+    s.addEventListener('click',()=>{ index=i; update(); });
+    dotsWrap.appendChild(s);
+  }
+}
+function update(){
+  const card = cards[0];
+  const styles = window.getComputedStyle(card);
+  const w = card.getBoundingClientRect().width + parseFloat(styles.marginRight||0);
+  track.style.transform = `translateX(-${index*w}px)`;
+  [...dotsWrap.children].forEach((d,i)=>d.classList.toggle('active',i===index));
+}
+document.getElementById('vNext').addEventListener('click',()=>{ index=(index+1)%pages; update(); });
+document.getElementById('vPrev').addEventListener('click',()=>{ index=(index-1+pages)%pages; update(); });
+window.addEventListener('resize',()=>{
+  const np = window.innerWidth < 760 ? 1 : 2;
+  if(np !== perView){ perView = np; pages = Math.max(1, cards.length - perView + 1); index = 0; buildDots(); }
+  update();
+});
+buildDots(); update();
+setInterval(()=>{ index = (index+1) % pages; update(); }, 7000);
+</script>
+</body>
+</html>
